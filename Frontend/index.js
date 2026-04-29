@@ -21,6 +21,9 @@ function render_activities(activities) {
         conteudoHtml += `
         <div class = "atividade">
             <div class="todasAtividades">
+           <img src="${activities[i].foto_usuario || 'https://via.placeholder.com/40'}"style="width:40px; height:40px; border-radius:50%;"/>
+
+                ${activities[i].nome_usuario}|
                 ${activities[i].data_formatada} |
                 ${activities[i].tipo} |
                 ${activities[i].distancia_metros} |

@@ -1,18 +1,29 @@
-const pool = require('../config/db');
+const db = require("../config/db");
 
-const findAll = async () => {
-    const [rows] = await pool.query('SELECT * FROM eco_users');
-    return rows;
-} 
 
-const createUser = async (user) => {
-    const { name, email, password } = user;
-    const [result] = await pool.query('INSERT INTO eco_users (name, email, password) VALUES (?, ?, ?)', [name, email, password]);
-    return result.insertId;
+async function findByEmail(email) {
+  const [rows] = await db.query(
+    'SELECT * FROM eco_users WHERE email = ?',
+    [email]
+  );
+  return rows;
 }
 
+async function createUser(nome, email, senha) {
+  const [result] = await db.query(
+    'INSERT INTO eco_users (nome, email, senha) VALUES (?, ?, ?)',
+    [nome, email, senha]
+  );
+  return result;
+}
+
+async function findAll() {
+  const [rows] = await db.query("SELECT id, nome, email FROM eco_users");
+  return rows;
+}
 
 module.exports = {
-    findAll,
-    createUser
-}
+  findAll,
+  findByEmail,
+  createUser
+};
